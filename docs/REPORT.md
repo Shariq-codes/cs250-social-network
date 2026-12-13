@@ -87,10 +87,11 @@ The results agree with the analysis in shape, with a caveat. Over a 100 times in
 
 Build: -Wall -Wextra -pedantic with no warnings, and UBSan in trap mode. Leaks are checked by a counter on new and delete inside the test program.
 
+On Linux (GitHub Actions) the same code builds and passes under AddressSanitizer, LeakSanitizer and UndefinedBehaviorSanitizer, and a scripted run of the menu options reports no errors.
+
 ## 6. What does not work / known limitations
 
-- The code has **not** been run under AddressSanitizer or LeakSanitizer. The MinGW compiler used here does not include them. The Makefile and CI file enable them on Linux, but that run has not been done.
-- The leak counter covers only the code the tests execute; the menu in console_menu.cpp is not covered by automated tests.
+- The menu in console_menu.cpp has no tests that check its output. It is only run once under the sanitizers to look for memory errors.
 - Data is read at start-up; there is no adding, editing or deleting from the menu, and nothing is saved.
 - The third column of the edges file holds the relation type, where the handout shows an optional weight.
 - A pair of people can have only one relation type.
