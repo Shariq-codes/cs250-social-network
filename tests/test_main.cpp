@@ -1,0 +1,16 @@
+#include "test_framework.h"
+
+// Usage: tests [suite]   e.g. tests graph
+int main(int argc, char* argv[]) {
+    TestRunner runner(argc > 1 ? argv[1] : "");
+    runRecordListTests(runner);
+    runHashIndexTests(runner);
+    runGraphTests(runner);
+    runRankingTests(runner);
+    runRelationTests(runner);
+    runLoaderTests(runner);
+    runNetworkTests(runner);
+    runEdgeCaseTests(runner);
+    runIntegrationTests(runner);
+    return runner.summary();
+}

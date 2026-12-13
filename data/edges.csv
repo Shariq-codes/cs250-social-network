@@ -1,0 +1,27 @@
+# source_id,target_id,relation   (relation: friend, family or colleague)
+101,102,friend
+101,103,family
+102,104,friend
+103,104,family
+103,105,colleague
+104,106,family
+105,106,friend
+105,107,colleague
+106,108,friend
+107,109,colleague
+108,109,family
+108,110,friend
+109,111,colleague
+110,112,friend
+111,112,family
+112,113,colleague
+113,114,family
+114,115,friend
+115,116,friend
+110,116,family
+117,118,family
+117,119,friend
+118,120,colleague
+119,120,friend
+120,121,family
+122,123,colleague

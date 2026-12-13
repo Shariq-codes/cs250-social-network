@@ -1,0 +1,6 @@
+# Deliberately broken input, for demonstrating validation.
+1,Alpha,Chess,50
+2,Beta,Music,60
+1,Impostor,Art,70
+three,Gamma,Art,10
+4,Delta,Gaming
