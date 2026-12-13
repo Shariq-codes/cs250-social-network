@@ -4,5 +4,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: make all test
+      - name: Run every menu option under the sanitizers
+        run: printf '1\n2\n112\n3\n101\n2\n4\n101\n106\n4\n101\n124\n5\n5\n0\n' | ./build/network
