@@ -1,3 +1,4 @@
+// Unit tests for file loading and validation.
 #include <fstream>
 #include <sstream>
 
@@ -30,8 +31,8 @@ static void rejectsBadFilesLineByLine() {
     CHECK(records && edges);
     std::ostringstream log;
     Loader loader(network, log);
-    CHECK(loader.loadRecords(records) == 3);  // duplicate + 2 malformed
-    CHECK(loader.loadEdges(edges) == 5);  // unknown ID, self, repeat, relation, fields
+    CHECK(loader.loadRecords(records) == 3);
+    CHECK(loader.loadEdges(edges) == 5);
     CHECK(network.records().size() == 2 && network.graph()->edgeCount() == 1);
     CHECK(log.str().find("duplicate ID 1") != std::string::npos);
     CHECK(log.str().find("unknown ID 99") != std::string::npos);

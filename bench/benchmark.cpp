@@ -1,4 +1,4 @@
-// The one timing comparison: hash lookup vs linear scan of the linked list.
+// Timing comparison of hash lookup and linear scan at five dataset sizes.
 #include <chrono>
 #include <iomanip>
 #include <iostream>
@@ -8,7 +8,6 @@
 
 namespace {
 
-// Average nanoseconds per lookup. The same pseudo-random IDs are used for both.
 template <typename Lookup>
 double timeLookups(int size, int lookups, Lookup lookup) {
     unsigned int state = 12345u;
@@ -20,12 +19,12 @@ double timeLookups(int size, int lookups, Lookup lookup) {
         checksum += lookup(id)->id;
     }
     auto end = std::chrono::steady_clock::now();
-    volatile long long sink = checksum;  // stops the loop being optimised away
+    volatile long long sink = checksum;
     (void)sink;
     return std::chrono::duration<double, std::nano>(end - begin).count() / lookups;
 }
 
-}  // namespace
+}
 
 int main() {
     const int sizes[] = {1000, 5000, 10000, 50000, 100000};

@@ -1,3 +1,4 @@
+// Merge sort on an array of record pointers, so records are never copied.
 #include "ranking.h"
 
 Ranking::Ranking(const RecordList& list)
@@ -33,7 +34,6 @@ void Ranking::mergeSort(const Record** buffer, int low, int high) {
     merge(buffer, low, mid, high);
 }
 
-// Merges the sorted halves [low, mid) and [mid, high) using buffer.
 void Ranking::merge(const Record** buffer, int low, int mid, int high) {
     int left = low;
     int right = mid;

@@ -35,6 +35,9 @@ Other input files: `network <records.csv> <edges.csv>`. Run from the project fol
 | `bench/benchmark.cpp` | the single timing comparison |
 | `data/` | dataset (24 people, 26 relationships) and deliberately bad files |
 | `docs/` | design report and viva study guide |
+| `docs/HIGH_LEVEL.md`, `docs/LOW_LEVEL.md` | graphs of how the classes connect |
+| `docs/ITERATIONS.md` | step-by-step graphs of the searches and ranking |
+| `.vscode/` | include path, run and test tasks for VS Code |
 
 ## Input format
 
@@ -49,6 +52,7 @@ Rejected and reported: malformed line, duplicate ID, unknown ID, unknown relatio
 
 - Types `PascalCase`, functions and variables `camelCase`, members end with `_`.
 - Files `snake_case`, header guards `FILE_H`.
+- Each source file starts with a one-line description; no other comments.
 - 4-space indent, braces on every block, lines up to about 90 columns.
 - Whoever calls `new` owns the `delete`; owning classes disable copying.
 - The shared record type is `struct Record` in `include/record.h`.

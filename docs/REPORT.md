@@ -5,13 +5,13 @@ Instructor: Mr. Saud Kamran
 
 ## Team
 
-| Name | Reg. No. | Role |
-|---|---|---|
-| ________ | ________ | Storage |
-| ________ | ________ | Validation and lookup |
-| ________ | ________ | Smart feature |
-| ________ | ________ | Graph and data |
-| ________ | ________ | Test and integration |
+| Name | Reg. No. | Role | Main code |
+|---|---|---|---|
+| ________ | ________ | Storage, validation | RecordList, Loader, Network |
+| ________ | ________ | Hash lookup, smart feature | HashIndex, Ranking, timing comparison |
+| ________ | ________ | Graph, data, testing and integration | Graph, RelationInfo, ConsoleMenu, dataset, tests |
+
+The handout's five roles are shared among three members. The first member takes Storage and the validation half of role 2. The second takes the hash-index half of role 2 and the Smart feature. The third takes Graph and data, and Test and integration.
 
 ## 1. Domain and dataset
 
@@ -107,10 +107,8 @@ No lab code was reused.
 
 ## 8. Individual contributions
 
-Each member writes their own paragraph, describing only work they actually did.
+Each of the three members writes their own paragraph, describing only work they actually did.
 
-- Storage: ________
-- Validation and lookup: ________
-- Smart feature: ________
-- Graph and data: ________
-- Test and integration: ________
+- Member 1, storage and validation: ________
+- Member 2, hash lookup and smart feature: ________
+- Member 3, graph, data, testing and integration: ________

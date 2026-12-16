@@ -1,12 +1,10 @@
+// Test runner; counts new/delete to catch leaks when AddressSanitizer is off.
 #include "test_framework.h"
 
 #include <cstdlib>
 #include <iostream>
 #include <new>
 
-// ---- leak check ------------------------------------------------------------
-// AddressSanitizer/LeakSanitizer do this on Linux. MinGW has neither, so when
-// ASan is off we count live heap blocks ourselves.
 static long liveBlocks = 0;
 
 #ifndef __SANITIZE_ADDRESS__
@@ -30,7 +28,6 @@ void operator delete(void* block, std::size_t) noexcept { operator delete(block)
 void operator delete[](void* block, std::size_t) noexcept { operator delete(block); }
 #endif
 
-// ---- TestRunner -------------------------------------------------------------
 int TestRunner::checksFailed_ = 0;
 
 bool TestRunner::startSuite(const std::string& name, const std::string& title) {

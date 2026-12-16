@@ -1,3 +1,4 @@
+// Loads the real dataset and compares results with hand-computed answers.
 #include <fstream>
 #include <sstream>
 
@@ -5,7 +6,6 @@
 #include "ranking.h"
 #include "test_framework.h"
 
-// Loads the real dataset. Expected values below were worked out by hand.
 static bool loadDataset(Network& network) {
     std::ifstream records("data/records.csv"), edges("data/edges.csv");
     std::ostringstream log;
@@ -31,7 +31,6 @@ static void bfsMatchesHandResult() {
         CHECK(false);
         return;
     }
-    // Hops from 101 to people 101..124; -1 means unreachable.
     const int expected[24] = {0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6,
                               7, 8, 7, 6, -1, -1, -1, -1, -1, -1, -1, -1};
     int order[24], dist[24], parent[24];
@@ -51,13 +50,10 @@ static void bfsByRelationMatchesHandResult() {
     int order[24], dist[24], parent[24];
     int start = network.find(101)->slot;
 
-    // Family from 101: 103, 104, 106.
     CHECK(graph.bfs(start, order, dist, parent, Relation::Family) == 4);
     CHECK(dist[network.find(106)->slot] == 3);
-    // Friend from 101: 102, 104.
     CHECK(graph.bfs(start, order, dist, parent, Relation::Friend) == 3);
     CHECK(dist[network.find(104)->slot] == 2);
-    // Colleague from 101: nobody. From 103: 105, 107, 109, 111.
     CHECK(graph.bfs(start, order, dist, parent, Relation::Colleague) == 1);
     CHECK(graph.bfs(network.find(103)->slot, order, dist, parent, Relation::Colleague) == 5);
     CHECK(dist[network.find(111)->slot] == 4);
@@ -74,10 +70,10 @@ static void rankingMatchesHandResult() {
     for (int i = 0; i < 5; ++i) {
         CHECK(ranking.at(i).id == top[i]);
     }
-    CHECK(ranking.at(23).id == 111);  // lowest score, 47
+    CHECK(ranking.at(23).id == 111);
     for (int i = 0; i + 1 < 24; ++i) {
         if (ranking.at(i).id == 102) {
-            CHECK(ranking.at(i + 1).id == 109);  // tie on 72
+            CHECK(ranking.at(i + 1).id == 109);
         }
     }
 }

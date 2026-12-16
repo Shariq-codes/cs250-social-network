@@ -1,3 +1,4 @@
+// Unit tests for the Network class.
 #include "network.h"
 #include "test_framework.h"
 
@@ -15,7 +16,7 @@ static void graphMatchesStoreSize() {
     network.resetGraph();
     CHECK(network.graph()->vertexCount() == 2);
     network.addRecord(TestRunner::person(3, 3));
-    CHECK(network.graph() == nullptr);  // stale graph is discarded
+    CHECK(network.graph() == nullptr);
 }
 
 void runNetworkTests(TestRunner& runner) {

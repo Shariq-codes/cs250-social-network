@@ -1,6 +1,6 @@
+// Runs all test suites, or one by name, for example: tests graph
 #include "test_framework.h"
 
-// Usage: tests [suite]   e.g. tests graph
 int main(int argc, char* argv[]) {
     TestRunner runner(argc > 1 ? argv[1] : "");
     runRecordListTests(runner);

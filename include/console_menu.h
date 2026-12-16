@@ -1,3 +1,4 @@
+// Text menu that queries the network and prints colored results.
 #ifndef CONSOLE_MENU_H
 #define CONSOLE_MENU_H
 
@@ -7,7 +8,6 @@
 
 #include "network.h"
 
-// The text user interface. The network must already have its graph loaded.
 class ConsoleMenu {
 public:
     ConsoleMenu(const Network& network, std::istream& in, std::ostream& out, bool useColor)
@@ -21,7 +21,7 @@ private:
     void printTableHeader();
     void printRow(const Record& record);
     std::string paint(Relation relation, const std::string& text) const;
-    std::string label(Relation relation) const;  // e.g. "Friend (Green)", colored
+    std::string label(Relation relation) const;
 
     bool ask(const std::string& prompt, int& value);
     const Record* askPerson(const std::string& prompt);
@@ -33,7 +33,6 @@ private:
     void showPath(const Record& from, const Record& to);
     void showRanking(int limit);
 
-    // Maps each graph slot back to its record. Caller must delete[].
     const Record** bySlot() const;
 
     const Network& network_;

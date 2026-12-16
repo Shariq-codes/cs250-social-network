@@ -1,3 +1,4 @@
+// Linked list: O(1) append using a tail pointer, O(n) search by ID.
 #include "record_list.h"
 
 RecordList::~RecordList() {

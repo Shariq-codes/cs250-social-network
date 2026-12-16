@@ -2,6 +2,14 @@
 
 The viva asks you to explain or change your code live. For your component: read it, close it, rewrite it from memory, then run `./build.ps1 test`.
 
+## Who explains what (three members)
+
+- Member 1: record_list, loader, network (Component 1 and load validation).
+- Member 2: hash_index, ranking, benchmark (Components 2 and 4, timing comparison).
+- Member 3: graph, relation, console_menu, data files, tests (Component 3, dataset, testing).
+
+Everyone should still be able to say how their part connects to the other two.
+
 ## Big picture (everyone)
 
 main.cpp -> Loader::loadRecords -> Network::addRecord -> RecordList::append + HashIndex::insert -> Loader::loadEdges -> Graph::addEdge -> ConsoleMenu::run.

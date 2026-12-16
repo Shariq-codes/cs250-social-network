@@ -1,3 +1,4 @@
+// One table holds each relation's name and color, in enum order.
 #include "relation.h"
 
 #include <cctype>
@@ -10,7 +11,6 @@ struct Metadata {
     const char* ansi;
 };
 
-// Same order as the enum. To recolor a relation, change it here only.
 const Metadata TABLE[] = {
     {"Friend", "Green", "\033[32m"},
     {"Family", "Red", "\033[31m"},
@@ -18,7 +18,7 @@ const Metadata TABLE[] = {
     {"Any", "None", ""},
 };
 
-}  // namespace
+}
 
 const char* RelationInfo::name(Relation relation) {
     return TABLE[static_cast<int>(relation)].name;

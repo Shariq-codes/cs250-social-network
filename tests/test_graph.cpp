@@ -1,8 +1,9 @@
+// Unit tests for the graph, BFS and DFS.
 #include "graph.h"
 #include "test_framework.h"
 
 static void bfsDistances() {
-    Graph g(4);  // chain 0-1-2, vertex 3 alone
+    Graph g(4);
     g.addEdge(0, 1, Relation::Friend);
     g.addEdge(1, 2, Relation::Family);
     int order[4], dist[4], parent[4];
@@ -17,12 +18,12 @@ static void cycleDoesNotHang() {
     g.addEdge(1, 2, Relation::Friend);
     g.addEdge(2, 0, Relation::Friend);
     int order[3], dist[3], parent[3];
-    CHECK(g.bfs(0, order, dist, parent) == 3);  // terminates, no repeats
+    CHECK(g.bfs(0, order, dist, parent) == 3);
     CHECK(g.dfs(0, order) == 3);
 }
 
 static void dfsOrder() {
-    Graph g(4);  // 0-1, 0-2, 1-3
+    Graph g(4);
     g.addEdge(0, 1, Relation::Friend);
     g.addEdge(0, 2, Relation::Friend);
     g.addEdge(1, 3, Relation::Friend);
@@ -32,7 +33,7 @@ static void dfsOrder() {
 }
 
 static void searchFollowsOneRelation() {
-    Graph g(4);  // 0 -friend- 1 -family- 2,  0 -family- 3
+    Graph g(4);
     g.addEdge(0, 1, Relation::Friend);
     g.addEdge(1, 2, Relation::Family);
     g.addEdge(0, 3, Relation::Family);
@@ -46,10 +47,10 @@ static void searchFollowsOneRelation() {
 static void rejectsBadEdges() {
     Graph g(3);
     CHECK(g.addEdge(0, 1, Relation::Friend));
-    CHECK(!g.addEdge(1, 0, Relation::Family));  // pair already connected
-    CHECK(!g.addEdge(2, 2, Relation::Friend));  // self-loop
-    CHECK(!g.addEdge(0, 3, Relation::Friend));  // out of range
-    CHECK(!g.addEdge(0, 2, Relation::Any));     // Any is only a filter
+    CHECK(!g.addEdge(1, 0, Relation::Family));
+    CHECK(!g.addEdge(2, 2, Relation::Friend));
+    CHECK(!g.addEdge(0, 3, Relation::Friend));
+    CHECK(!g.addEdge(0, 2, Relation::Any));
     CHECK(g.edgeCount() == 1 && g.degree(0) == 1 && g.degree(2) == 0);
 }
 

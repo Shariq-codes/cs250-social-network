@@ -1,3 +1,4 @@
+// BFS uses the order array as its queue; DFS is recursive; both can follow one relation.
 #include "graph.h"
 
 Graph::Graph(int vertexCount)
@@ -34,7 +35,6 @@ bool Graph::matches(const Edge& edge, Relation filter) {
     return filter == Relation::Any || edge.relation == filter;
 }
 
-// Appends at the tail so neighbours keep the order of the edges file.
 void Graph::appendNeighbour(int u, int v, Relation relation) {
     Edge** link = &adjacency_[u];
     while (*link != nullptr) {
@@ -49,7 +49,7 @@ bool Graph::addEdge(int u, int v, Relation relation) {
         return false;
     }
     appendNeighbour(u, v, relation);
-    appendNeighbour(v, u, relation);  // undirected: store both directions
+    appendNeighbour(v, u, relation);
     ++edgeCount_;
     return true;
 }
@@ -67,11 +67,10 @@ int Graph::bfs(int start, int* order, int* dist, int* parent, Relation filter) c
         return 0;
     }
     for (int v = 0; v < vertexCount_; ++v) {
-        dist[v] = -1;  // -1 doubles as "not visited"
+        dist[v] = -1;
         parent[v] = -1;
     }
 
-    // order[] is also the queue: each vertex enters once, so it never overflows.
     int front = 0;
     int back = 0;
     order[back++] = start;

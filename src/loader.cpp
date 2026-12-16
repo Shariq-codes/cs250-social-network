@@ -1,3 +1,4 @@
+// Rejects malformed lines, duplicate or unknown IDs, self-loops and repeated edges.
 #include "loader.h"
 
 std::string Loader::trim(const std::string& text) {
@@ -10,14 +11,13 @@ std::string Loader::trim(const std::string& text) {
     return text.substr(first, last - first + 1);
 }
 
-// Splits a comma separated line into exactly `expected` trimmed, non-empty fields.
 bool Loader::splitFields(const std::string& line, std::string* fields, int expected) {
     std::size_t start = 0;
     for (int i = 0; i < expected; ++i) {
         std::size_t comma = line.find(',', start);
         bool isLast = (i == expected - 1);
         if (isLast != (comma == std::string::npos)) {
-            return false;  // too few or too many fields
+            return false;
         }
         std::size_t length = isLast ? std::string::npos : comma - start;
         fields[i] = trim(line.substr(start, length));
@@ -29,14 +29,13 @@ bool Loader::splitFields(const std::string& line, std::string* fields, int expec
     return true;
 }
 
-// Blank lines and lines starting with '#' carry no data.
 bool Loader::isSkippable(const std::string& line) {
     std::string text = trim(line);
     return text.empty() || text[0] == '#';
 }
 
 bool Loader::parseNumber(const std::string& text, int& value) {
-    if (text.empty() || text.size() > 9) {  // 9 digits always fit in an int
+    if (text.empty() || text.size() > 9) {
         return false;
     }
     int result = 0;

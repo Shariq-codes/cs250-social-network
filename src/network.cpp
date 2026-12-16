@@ -1,3 +1,4 @@
+// Adding a record updates store and index, and discards the now outdated graph.
 #include "network.h"
 
 Network::~Network() {
@@ -9,7 +10,6 @@ bool Network::addRecord(const Record& record) {
         return false;
     }
     index_.insert(records_.append(record));
-    // The graph is sized to the store, so a new record invalidates it.
     delete graph_;
     graph_ = nullptr;
     return true;

@@ -1,10 +1,9 @@
+// The five required edge cases, including a forced hash collision.
 #include <sstream>
 
 #include "loader.h"
 #include "ranking.h"
 #include "test_framework.h"
-
-// The five edge cases required by the handout.
 
 static void emptyDataset() {
     Network network;
@@ -33,7 +32,7 @@ static void duplicateIdRejected() {
     CHECK(network.addRecord(TestRunner::person(1, 10)));
     CHECK(!network.addRecord(TestRunner::person(1, 99)));
     CHECK(network.records().size() == 1);
-    CHECK(network.find(1)->score == 10);  // original untouched
+    CHECK(network.find(1)->score == 10);
 }
 
 static void missingIdLookup() {
@@ -45,7 +44,7 @@ static void missingIdLookup() {
 
 static void forcedCollision() {
     Record a = TestRunner::person(1, 10);
-    Record b = TestRunner::person(12, 20);  // 1 % 11 == 12 % 11 == 1
+    Record b = TestRunner::person(12, 20);
     HashIndex index(11);
     index.insert(&a);
     index.insert(&b);
@@ -53,7 +52,7 @@ static void forcedCollision() {
     CHECK(index.chainLength(1) == 2);
     CHECK(index.find(1) == &a);
     CHECK(index.find(12) == &b);
-    CHECK(index.find(23) == nullptr);  // same bucket, not present
+    CHECK(index.find(23) == nullptr);
 }
 
 void runEdgeCaseTests(TestRunner& runner) {

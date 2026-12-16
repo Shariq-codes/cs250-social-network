@@ -1,3 +1,4 @@
+// Program entry: load the two CSV files, then run the menu.
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -13,7 +14,6 @@
 
 namespace {
 
-// True when output is a real terminal that can show ANSI colors.
 bool enableColor() {
 #ifdef _WIN32
     HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -25,7 +25,7 @@ bool enableColor() {
 #endif
 }
 
-}  // namespace
+}
 
 int main(int argc, char* argv[]) {
     std::string recordsPath = argc > 1 ? argv[1] : "data/records.csv";

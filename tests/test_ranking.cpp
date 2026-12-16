@@ -1,3 +1,4 @@
+// Unit tests for the merge-sort ranking.
 #include "ranking.h"
 #include "test_framework.h"
 
@@ -22,7 +23,7 @@ static void usesSharedStore() {
     RecordList list;
     Record* stored = list.append(TestRunner::person(1, 10));
     Ranking ranking(list);
-    CHECK(&ranking.at(0) == stored);  // the same object, not a copy
+    CHECK(&ranking.at(0) == stored);
 }
 
 void runRankingTests(TestRunner& runner) {

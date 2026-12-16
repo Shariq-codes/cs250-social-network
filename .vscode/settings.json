@@ -1,0 +1,7 @@
+{
+  "code-runner.executorMap": {
+    "cpp": "cd \"$workspaceRoot\" && powershell -ExecutionPolicy Bypass -File build.ps1 run"
+  },
+  "code-runner.runInTerminal": true,
+  "cmake.configureOnOpen": false
+}

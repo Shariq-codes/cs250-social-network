@@ -1,3 +1,4 @@
+// Small test harness; each tests/test_*.cpp file checks one part.
 #ifndef TEST_FRAMEWORK_H
 #define TEST_FRAMEWORK_H
 
@@ -5,16 +6,13 @@
 
 #include "record.h"
 
-// A very small test harness. Each test also fails if it leaks memory.
 class TestRunner {
 public:
     explicit TestRunner(const std::string& filter) : filter_(filter) {}
 
-    // False if the user asked for a different suite.
     bool startSuite(const std::string& name, const std::string& title);
     void run(const char* name, void (*test)());
 
-    // Prints the totals and returns the process exit code.
     int summary() const;
 
     static void fail(const char* expression, const char* file, int line);
@@ -35,7 +33,6 @@ private:
         }                                                  \
     } while (false)
 
-// One function per test file.
 void runRecordListTests(TestRunner& runner);
 void runHashIndexTests(TestRunner& runner);
 void runGraphTests(TestRunner& runner);

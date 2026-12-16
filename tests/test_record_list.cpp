@@ -1,3 +1,4 @@
+// Unit tests for the linked list.
 #include "record_list.h"
 #include "test_framework.h"
 

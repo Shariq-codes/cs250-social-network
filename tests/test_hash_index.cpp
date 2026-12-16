@@ -1,3 +1,4 @@
+// Unit tests for the hash index.
 #include "hash_index.h"
 #include "record_list.h"
 #include "test_framework.h"
@@ -6,7 +7,7 @@ static void findsInsertedRecord() {
     Record a = TestRunner::person(42, 5);
     HashIndex index;
     CHECK(index.insert(&a));
-    CHECK(index.find(42) == &a);  // same object, not a copy
+    CHECK(index.find(42) == &a);
 }
 
 static void survivesGrowth() {

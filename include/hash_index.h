@@ -1,10 +1,9 @@
+// Component 2: hash table with separate chaining that points at the stored records.
 #ifndef HASH_INDEX_H
 #define HASH_INDEX_H
 
 #include "record.h"
 
-// Component 2: hash table with separate chaining.
-// It is an index: it points at records owned by RecordList and never copies them.
 class HashIndex {
 public:
     explicit HashIndex(int bucketCount = 11);
@@ -12,10 +11,8 @@ public:
     HashIndex(const HashIndex&) = delete;
     HashIndex& operator=(const HashIndex&) = delete;
 
-    // Returns false (and changes nothing) if the ID is already indexed.
     bool insert(Record* record);
 
-    // nullptr if the ID is not indexed.
     Record* find(int id) const;
 
     int size() const { return size_; }

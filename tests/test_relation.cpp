@@ -1,3 +1,4 @@
+// Unit tests for relation parsing and colors.
 #include <string>
 
 #include "relation.h"
@@ -14,7 +15,7 @@ static void rejectsUnknownWords() {
     Relation r = Relation::Any;
     CHECK(!RelationInfo::parse("enemy", r));
     CHECK(!RelationInfo::parse("any", r));
-    CHECK(r == Relation::Any);  // unchanged
+    CHECK(r == Relation::Any);
 }
 
 static void colorsAreDifferent() {

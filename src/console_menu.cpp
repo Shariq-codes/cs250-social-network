@@ -1,3 +1,4 @@
+// Menu options: list, find, reachability (BFS/DFS), shortest path and ranking.
 #include "console_menu.h"
 
 #include <iomanip>
@@ -8,7 +9,7 @@
 namespace {
 const char* const RULE = "  ----------------------------------------------------\n";
 const char* const RESET = "\033[0m";
-}  // namespace
+}
 
 std::string ConsoleMenu::paint(Relation relation, const std::string& text) const {
     if (!useColor_) {
@@ -52,7 +53,6 @@ void ConsoleMenu::printMenu() {
             "  0  Exit\n";
 }
 
-// Reads one line and converts it; false on end of input or a non-number.
 bool ConsoleMenu::ask(const std::string& prompt, int& value) {
     out_ << "  " << prompt << ": " << std::flush;
     std::string line;
@@ -146,7 +146,6 @@ void ConsoleMenu::showReachable(const Record& start, Relation filter) {
     printHeading(title);
     for (int i = 1; i < visited; ++i) {
         const Record& r = *people[order[i]];
-        // The link BFS used to reach this person.
         Relation via = graph.findEdge(parent[order[i]], order[i])->relation;
         out_ << "  " << dist[order[i]] << " hop(s)  " << r.id << "  " << std::left
              << std::setw(12) << r.name << std::right << "via " << label(via) << '\n';
@@ -184,7 +183,7 @@ void ConsoleMenu::showPath(const Record& from, const Record& to) {
     } else {
         int length = 0;
         for (int v = to.slot; v != -1; v = parent[v]) {
-            path[length++] = v;  // collected backwards, from target to start
+            path[length++] = v;
         }
         for (int i = length - 1; i >= 0; --i) {
             out_ << "  " << people[path[i]]->id << "  " << people[path[i]]->name << '\n';

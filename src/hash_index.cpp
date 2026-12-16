@@ -1,8 +1,9 @@
+// Hash is id mod bucket count; the table grows past a 0.75 load factor.
 #include "hash_index.h"
 
 HashIndex::HashIndex(int bucketCount)
     : buckets_(nullptr), bucketCount_(bucketCount > 0 ? bucketCount : 1) {
-    buckets_ = new Entry*[bucketCount_]();  // () sets every bucket to nullptr
+    buckets_ = new Entry*[bucketCount_]();
 }
 
 HashIndex::~HashIndex() {
@@ -18,7 +19,6 @@ HashIndex::~HashIndex() {
 }
 
 int HashIndex::bucketOf(int id) const {
-    // Division method. The cast keeps the result non-negative for any input.
     return static_cast<int>(static_cast<unsigned int>(id) %
                             static_cast<unsigned int>(bucketCount_));
 }
@@ -27,7 +27,6 @@ bool HashIndex::insert(Record* record) {
     if (find(record->id) != nullptr) {
         return false;
     }
-    // Keep the load factor at or below 0.75 so chains stay short.
     if ((size_ + 1) * 4 > bucketCount_ * 3) {
         grow();
     }
@@ -46,7 +45,6 @@ Record* HashIndex::find(int id) const {
     return nullptr;
 }
 
-// Doubles the table and relinks the existing entries (no new allocations per entry).
 void HashIndex::grow() {
     int oldCount = bucketCount_;
     Entry** oldBuckets = buckets_;
